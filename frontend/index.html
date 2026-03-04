@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Playlist Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>YouTube Playlist Manager</h1>
+        <div class="auth-section">
+            <button id="login-btn">Login with Google</button>
+            <span id="user-status" style="display: none;">Logged In</span>
+        </div>
+    </header>
+
+    <div class="app-container">
+        
+        <aside class="sidebar" id="playlist-sidebar">
+            <div class="sidebar-header">
+                <h2>Playlists</h2>
+                <button id="btn-create-playlist">+</button>
+            </div>
+            <ul id="playlist-list">
+                <li class="playlist-folder" data-playlist-id="mock-id-1">
+                    <span class="folder-icon">📁</span> My Music
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <h2 id="current-playlist-title">Select a Playlist</h2>
+            <div class="video-grid" id="video-container">
+                <div class="video-item" draggable="true" data-video-id="mock-video-1">
+                    <img src="https://via.placeholder.com/160x90" alt="Video Thumbnail" class="video-thumbnail">
+                    <p class="video-title">Sample Video Title</p>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <div id="custom-context-menu" class="context-menu" style="display: none;">
+        <ul>
+            <li id="menu-add">Add New Playlist</li>
+            <li id="menu-rename">Rename Playlist</li>
+            <li id="menu-delete">Delete</li>
+        </ul>
+    </div>
+
+    <script src="js/api_client.js"></script>
+    <script src="js/ui_controller.js"></script>
+</body>
+</html>

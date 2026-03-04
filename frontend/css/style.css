@@ -1,0 +1,144 @@
+/* 全局基礎設定 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* 類似 Windows 系統字體 */
+}
+
+body {
+    background-color: #f3f3f3;
+    color: #333;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 頂部導覽列 */
+.app-header {
+    background-color: #fff;
+    padding: 15px 20px;
+    border-bottom: 1px solid #ccc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 主要容器：使用 Flexbox 切割左右兩塊 */
+.app-container {
+    display: flex;
+    flex: 1;
+    overflow: hidden; /* 防止整個網頁出現滾動條，讓內部各自滾動 */
+}
+
+/* 左側 Sidebar (資料夾區塊) */
+.sidebar {
+    width: 250px;
+    background-color: #f8f9fa;
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.sidebar-header button {
+    cursor: pointer;
+    font-size: 18px;
+    background: none;
+    border: none;
+    color: #555;
+}
+
+#playlist-list {
+    list-style: none;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.playlist-folder {
+    padding: 10px 15px;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid transparent;
+}
+
+.playlist-folder:hover {
+    background-color: #e9ecef;
+}
+
+/* 被選取的資料夾呈現反白效果 */
+.playlist-folder.active {
+    background-color: #0078d7; /* 經典 Windows 選取藍色 */
+    color: #fff;
+}
+
+/* 右側 Main Content (影片展示區塊) */
+.main-content {
+    flex: 1;
+    padding: 20px;
+    background-color: #fff;
+    overflow-y: auto;
+}
+
+#current-playlist-title {
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+/* * 影片網格佈局 
+ * 使用 Grid 自動分配 column 數量與 row 的排列 
+ */
+.video-grid {
+    display: grid;
+    /* 自動產生寬度至少 160px 的 column，剩餘空間均分 */
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    /* row 之間的間距 */
+    gap: 20px; 
+}
+
+/* 單個影片縮圖 (先寫好樣式，等影片 API 寫好就能直接套用) */
+.video-item {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    cursor: grab;
+    transition: box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.video-item:active {
+    cursor: grabbing;
+}
+
+.video-item:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.video-thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #ccc;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.video-title {
+    font-size: 14px;
+    word-break: break-all;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* 限制標題最多兩行 (row) */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
