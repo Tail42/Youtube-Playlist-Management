@@ -1,0 +1,19 @@
+youtube-playlist-manager/
+├── backend/                       # 後端目錄 (Python)
+│   ├── app.py                     # Web Framework (如 Flask/FastAPI) 的主要進入點
+│   ├── client_secret.json         # Google OAuth2 憑證 (請務必不要上傳至公開的 GitHub)
+│   ├── requirements.txt           # 記錄 backend 需要的 dependent packages
+│   └── services/                  # 負責處理商業邏輯的資料夾
+│       ├── __init__.py            
+│       └── youtube_service.py     # 將您原本 advanced_source.py 的功能重構於此
+│
+└── frontend/                      # 前端目錄 (HTML/CSS/Javascript)
+│   ├── index.html                 # 應用程式的主頁面 (檔案總管 UI)
+│   ├── css/
+│   │   └── style.css              # 負責畫面排版 (例如設定縮圖的 row 與 column)
+│   └── js/
+│       ├── api_client.js          # 專門負責透過 fetch() 與 backend 溝通
+│       └── ui_controller.js       # 負責處理 Drag and Drop、右鍵選單等 DOM 操作
+│
+├── .env
+├── 
